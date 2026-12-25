@@ -34,8 +34,13 @@
 
   main {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     gap: 1.5rem;
     padding: 1rem 1.5rem 4rem;
+  }
+
+  main > :global(*) {
+    max-width: 100%;
   }
 </style>
