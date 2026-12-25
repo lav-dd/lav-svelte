@@ -39,7 +39,7 @@
     "lav-css": "github:lav-dd/lav-css#d6aadf5"
   },
   "peerDependencies": {
-    "svelte": "^5.20.0"
+    "svelte": "^5.29.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

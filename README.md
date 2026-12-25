@@ -44,6 +44,26 @@ CSSはアプリで1回だけ読み込みます。SvelteKitなら `src/routes/+la
 - 見出しの文字は `heading`、見出しの段階は `headingLevel` で渡します。
 - アイコンは中身に書き、lav-cssのクラス（`dads-button__icon` など）を付けます。
 - `onclick` や `aria-label` など、ほかの属性はそのままHTMLの要素に付きます。`class` は元のクラスに足されます。
+- 開閉や選択の状態は `bind:open`、`bind:selected`、`bind:page` のように受け渡します。
+
+動く部品は、必要なlav-cssのスクリプトを自分で読み込みます。CDNの `lav.js` も読み込むと、同じスクリプトが2回動いてエラーになるので、読み込まないでください。
+
+```svelte
+<script>
+  import { Button, ModalDialog } from "lav-svelte";
+
+  let open = $state(false);
+</script>
+
+<Button onclick={() => (open = true)}>下書きを削除</Button>
+
+<ModalDialog heading="下書きを削除しますか？" bind:open>
+  <p>削除した下書きは元に戻せません。</p>
+  {#snippet actions()}
+    <Button onclick={() => (open = false)}>削除する</Button>
+  {/snippet}
+</ModalDialog>
+```
 
 ## フォーム
 
