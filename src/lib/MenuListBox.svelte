@@ -2,6 +2,7 @@
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import MenuOpener, { type MenuOpenerProps } from "./internal/MenuOpener.svelte";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
 
   type Props = Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "onchange"> &
     MenuOpenerProps & {
@@ -21,6 +22,8 @@
     class: className,
     ...rest
   }: Props = $props();
+
+  prepareCustomElements();
 
   const id = $props.id();
 

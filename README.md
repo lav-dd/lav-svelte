@@ -112,6 +112,8 @@ GitHubからそのまま入れられるように、`dist/` もコミットして
 
 lav-cssのスクリプトは読み込んだ時点で `document` を使うので、サーバーでは動きません。`onMount` か `$effect` の中で `import("lav-css/components/dialog-motion.js")` のように読み込みます。
 
+`dads-` で始まるカスタム要素を使うときは、`src/lib/internal/custom-elements.ts` の `prepareCustomElements()` をスクリプトの中で呼びます。呼ばないと、Safariでは最初に出した要素が動かないことがあります。
+
 使うlav-cssの版は `package.json` のコミット番号で固定しています。lav-cssを変えたら、番号を新しくします。
 
 ```sh

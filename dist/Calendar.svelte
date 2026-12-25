@@ -3,6 +3,7 @@
   import type { HTMLAttributes } from "svelte/elements";
   import Button from "./Button.svelte";
   import { formatDate, parseDate } from "./date.js";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
 
   interface CalendarElement extends HTMLElement {
     setSelectedDate(date: Date | null): void;
@@ -19,6 +20,8 @@
   }
 
   let { value = $bindable(), min, max, class: className, ...rest }: Props = $props();
+
+  prepareCustomElements();
 
   let element = $state<CalendarElement | null>(null);
   // calendar.js は min-date と max-date が付いた時点で中身を描き直す。

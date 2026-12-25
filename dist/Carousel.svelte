@@ -14,6 +14,7 @@
 <script lang="ts">
   import type { HTMLAttributes } from "svelte/elements";
   import { watch } from "./internal/mirror.js";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
 
   type Props = Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "onchange"> & {
     /** 上に出す見出し */
@@ -26,6 +27,8 @@
   };
 
   let { label, heading, slides, index = $bindable(0), class: className, ...rest }: Props = $props();
+
+  prepareCustomElements();
 
   const id = $props.id();
 

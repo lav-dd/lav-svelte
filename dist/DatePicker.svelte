@@ -4,6 +4,7 @@
   import Calendar from "./Calendar.svelte";
   import { formatDate, parseDate } from "./date.js";
   import { getFormControl, joinIds } from "./form-control.js";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
 
   interface Props extends Omit<HTMLAttributes<HTMLElement>, "children"> {
     /** 日付。YYYY-MM-DD。年月日がそろっていないときや、ない日付のときは空文字 */
@@ -41,6 +42,8 @@
     "aria-invalid": ariaInvalid,
     ...rest
   }: Props = $props();
+
+  prepareCustomElements();
 
   const control = getFormControl();
   const hasError = $derived(control?.invalid || ariaInvalid === true || ariaInvalid === "true");

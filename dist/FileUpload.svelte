@@ -4,6 +4,7 @@
   import Button from "./Button.svelte";
   import type { ExistingFile } from "./file-upload.js";
   import { getFormControl, joinIds } from "./form-control.js";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
 
   interface FileUploadElement extends HTMLElement {
     files: { id: string; isExisting: boolean; file?: File }[];
@@ -48,6 +49,8 @@
     "aria-describedby": describedby,
     ...rest
   }: Props = $props();
+
+  prepareCustomElements();
 
   const control = getFormControl();
   const uid = $props.id();

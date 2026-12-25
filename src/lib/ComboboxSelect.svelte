@@ -4,6 +4,7 @@
   import Button from "./Button.svelte";
   import type { ComboboxGroup, ComboboxOption } from "./combobox-select.js";
   import { getFormControl, joinIds } from "./form-control.js";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
 
   interface ComboboxElement extends HTMLElement {
     name: string;
@@ -54,6 +55,8 @@
     "aria-invalid": invalid,
     ...rest
   }: Props = $props();
+
+  prepareCustomElements();
 
   const control = getFormControl();
   // 元の選択欄にも、置き換わったあとのボタンにも付ける
