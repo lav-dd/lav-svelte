@@ -40,7 +40,9 @@ CSSはアプリで1回だけ読み込みます。SvelteKitなら `src/routes/+la
 
 ## プロパティの決まり
 
-- 名前は、lav-cssの属性から `data-` を取ったものです。`data-size` は `size` になります。`data-type` だけは、HTMLの `type` と重なるので `variant` です。
+- 名前は、lav-cssの属性から `data-` を取ったものです。`data-size` は `size` になります。HTMLの属性と重なる2つは名前を変えていて、`data-type` は `variant`、`data-style` は `appearance` です。
+- 見出しの文字は `heading`、見出しの段階は `headingLevel` で渡します。
+- アイコンは中身に書き、lav-cssのクラス（`dads-button__icon` など）を付けます。
 - `onclick` や `aria-label` など、ほかの属性はそのままHTMLの要素に付きます。`class` は元のクラスに足されます。
 
 ## 開発
