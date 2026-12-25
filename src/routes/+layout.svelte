@@ -34,7 +34,7 @@
 
   main {
     display: grid;
-    justify-items: start;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     padding: 1rem 1.5rem 4rem;
   }
