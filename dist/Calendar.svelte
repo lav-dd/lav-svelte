@@ -21,6 +21,8 @@
   let { value = $bindable(), min, max, class: className, ...rest }: Props = $props();
 
   let element = $state<CalendarElement | null>(null);
+  // calendar.js は min-date と max-date が付いた時点で中身を描き直す。
+  // 中のボタンがそろう前に付くとエラーになるので、2つはこれがtrueになってから付ける
   let ready = $state(false);
   let shown = "";
 
@@ -54,8 +56,8 @@
   {...rest}
   bind:this={element}
   class={["dads-calendar", className]}
-  min-date={min}
-  max-date={max}
+  min-date={ready ? min : undefined}
+  max-date={ready ? max : undefined}
   ondate-selected={handleSelect}
 >
   <!-- 年と月は calendar.js が入れる -->
