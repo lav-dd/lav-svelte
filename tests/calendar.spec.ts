@@ -27,3 +27,15 @@ test("範囲の外は選べない。範囲を変えても、選んだ日付が�
   await expect(page.getByRole("button", { name: /選択中 2027年1月15日/ })).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("2027-01-15");
 });
+
+test("別のページから戻っても、範囲と選んだ日付が付く", async ({ page }) => {
+  const selected = page.getByRole("button", { name: /選択中 2027年1月15日/ });
+  await expect(selected).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "見本" });
+  await nav.getByRole("link", { name: "button", exact: true }).click();
+  await expect(selected).toHaveCount(0);
+  await nav.getByRole("link", { name: "calendar", exact: true }).click();
+  await expect(selected).toBeVisible();
+  await expect(page.getByRole("button", { name: /1月10日/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /1月9日/ })).toHaveCount(0);
+});
