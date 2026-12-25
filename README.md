@@ -65,6 +65,32 @@ CSSはアプリで1回だけ読み込みます。SvelteKitなら `src/routes/+la
 </ModalDialog>
 ```
 
+## フォーム
+
+入力欄は `FormControlLabel` の中に置きます。ラベル、補足、エラーの文が、読み上げでも入力欄と結び付きます。`error` に文を入れると、入力欄もエラーの表示になります。
+
+```svelte
+<script>
+  import { DatePicker, FormControlLabel, InputText } from "lav-svelte";
+
+  let email = $state("");
+  let date = $state("");
+  let invalid = $state(false);
+</script>
+
+<FormControlLabel label="メールアドレス" requirement="required" support="確認のメールを送ります。">
+  <InputText type="email" bind:value={email} />
+</FormControlLabel>
+
+<FormControlLabel label="配送希望日" error={invalid ? "＊正しい日付を入力してください。" : ""} group>
+  <DatePicker bind:value={date} bind:invalid />
+</FormControlLabel>
+```
+
+- `Radio`、`Checkbox`、`DatePicker` のように入力欄が2つ以上あるときは、`FormControlLabel` に `group` を付けます。
+- `Calendar` と `DatePicker` の日付は `YYYY-MM-DD` の文字列です。
+- `ComboboxSelect`、`Calendar`、`DatePicker`、`FileUpload` は、画面に出たあとでlav-cssのスクリプトを自動で読み込みます。
+
 ## 開発
 
 ```sh
