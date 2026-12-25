@@ -2,6 +2,7 @@
   import type { Snippet } from "svelte";
   import type { HTMLInputAttributes } from "svelte/elements";
   import Button from "./Button.svelte";
+  import Disclosure from "./Disclosure.svelte";
 
   interface Props extends Omit<HTMLInputAttributes, "size" | "type" | "value" | "children"> {
     value?: string;
@@ -67,22 +68,12 @@
     </label>
   </div>
   {#if detail}
-    <details class="dads-search-box__detail dads-disclosure" bind:open={detailOpen}>
-      <summary class="dads-disclosure__summary">
-        <svg class="dads-disclosure__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="currentcolor" />
-          <circle class="dads-disclosure__icon-circle" cx="12" cy="12" r="8" fill="currentcolor" />
-          <path class="dads-disclosure__icon-triangle" d="M17 10H7L12 15L17 10Z" fill="Canvas" />
-        </svg>
-        {detailLabel}
-      </summary>
-      <div class="dads-disclosure__content">
-        {@render detail()}
-        <div class="dads-search-box__detail-actions" style="margin-top: 1.5rem">
-          {@render submit()}
-        </div>
+    <Disclosure class="dads-search-box__detail" summary={detailLabel} bind:open={detailOpen}>
+      {@render detail()}
+      <div class="dads-search-box__detail-actions" style="margin-top: 1.5rem">
+        {@render submit()}
       </div>
-    </details>
+    </Disclosure>
   {/if}
   {@render submit()}
 </div>
