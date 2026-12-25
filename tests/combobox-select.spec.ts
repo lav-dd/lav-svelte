@@ -6,6 +6,8 @@ test("検索して選ぶ", async ({ page }) => {
   const trigger = page.getByLabel("都道府県");
   await expect(trigger).toHaveText("東京都");
   await trigger.click();
+  // 検索欄には、開いたあとで少し遅れてフォーカスが移る
+  await expect(page.getByRole("dialog").getByRole("combobox")).toBeFocused();
   await page.keyboard.type("北");
   await expect(page.getByRole("option")).toHaveCount(1);
   await page.getByRole("option", { name: "北海道" }).click();
