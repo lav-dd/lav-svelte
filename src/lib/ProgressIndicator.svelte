@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { HTMLAttributes } from "svelte/elements";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
   type Props = Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "onchange"> & {
     label?: string;
     /** 進み具合。0から100まで。書かなければ、同じ動きをくり返す */
@@ -26,6 +27,8 @@
     class: className,
     ...rest
   }: Props = $props();
+
+  prepareCustomElements();
 
   const isSmall = $derived(variant === "inlined");
   const width = $derived(shape === "line" ? (isSmall ? 80 : 240) : isSmall ? 24 : 48);

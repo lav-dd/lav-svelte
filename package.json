@@ -36,7 +36,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "lav-css": "github:lav-dd/lav-css#cf97533"
+    "lav-css": "github:lav-dd/lav-css#984e791"
   },
   "peerDependencies": {
     "svelte": "^5.29.0"

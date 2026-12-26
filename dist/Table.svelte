@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { HTMLTableAttributes } from "svelte/elements";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
 
   interface Props extends HTMLTableAttributes {
     /** denseは行を詰める */
@@ -27,6 +28,8 @@
     children,
     ...rest
   }: Props = $props();
+
+  prepareCustomElements();
 
   // はみ出したときに、横へ続くことを影で示す
   onMount(() => {

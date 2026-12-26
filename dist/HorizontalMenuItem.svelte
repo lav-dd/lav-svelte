@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { isLeaving } from "./internal/links.js";
+  import { prepareCustomElements } from "./internal/custom-elements.js";
 
   type Props = {
     label: string;
@@ -15,6 +16,8 @@
   };
 
   let { label, href, current = false, icon, children }: Props = $props();
+
+  prepareCustomElements();
 
   const id = $props.id();
 
