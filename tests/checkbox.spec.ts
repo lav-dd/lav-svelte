@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/checkbox"));
+test.beforeEach(({ page }) => page.goto("/checkbox", { waitUntil: "networkidle" }));
 
 test("checkedがつながる", async ({ page }) => {
   await page.getByText("利用規約に同意する").click();
