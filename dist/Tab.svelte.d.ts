@@ -1,4 +1,4 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
 declare function $$render<Item extends {
     id: string;
@@ -13,7 +13,14 @@ declare function $$render<Item extends {
         selected?: string;
         /** タブの位置 */
         position?: "top" | "bottom" | "left" | "right";
-        /** manualでは、矢印キーで移ったあとEnterかスペースで切り替える */
+        /**
+         * タブの間を移るキー。arrowは管理画面などのアプリ、tabは読みもののページに向く。
+         * tabでは、切り替えたあとパネルの見出しにフォーカスが移る
+         */
+        keys?: "arrow" | "tab";
+        /** keysがtabのとき、パネルに入る見出しの段階。見出しは読み上げだけに使う */
+        headingLevel?: 2 | 3 | 4 | 5 | 6;
+        /** keysがarrowのとき、manualでは、矢印キーで移ったあとEnterかスペースで切り替える */
         activation?: "auto" | "manual";
         /** 切り替えたあとに呼ぶ */
         onchange?: (id: string) => void;

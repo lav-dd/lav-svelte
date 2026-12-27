@@ -29,3 +29,9 @@ test("今いる項目と、最初から開いた子メニュー", async ({ page 
   await expect(page.getByRole("link", { name: "ホーム" })).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("link", { name: "通知" })).toBeVisible();
 });
+
+test("新しいタブで開く項目は、文字の後ろにアイコンが付く", async ({ page }) => {
+  const link = page.getByRole("link", { name: "ヘルプ 新規タブで開きます" });
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link.locator(".dads-menu-list__label .dads-menu-list__tail-icon")).toBeVisible();
+});

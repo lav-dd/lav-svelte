@@ -27,6 +27,7 @@
     <MenuListItem label="領収書" href="/menu-list" />
   </MenuListItem>
   <MenuListItem label="お知らせ" href="/menu-list" />
+  <MenuListItem label="ヘルプ" href="/menu-list" target="_blank" />
 </MenuList>
 
 <MenuList variant="box" size="small" style="width: 16rem">

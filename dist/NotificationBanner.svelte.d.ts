@@ -17,7 +17,7 @@ type Props = Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "onchange"
     headingLevel?: 2 | 3 | 4 | 5 | 6;
     /** 出しているか。bind:open で受け渡す */
     open?: boolean;
-    /** 「閉じる」を出すか */
+    /** 「閉じる」を出すか。幅48rem未満では、アイコンだけのボタンになる */
     closeButton?: boolean;
     /** 閉じる動きが終わったあとに呼ぶ */
     onclose?: () => void;

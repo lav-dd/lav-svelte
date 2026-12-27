@@ -34,3 +34,17 @@ test("閉じている途中でopenを戻すと、出たままになる", async (
   await expect(page.getByRole("heading", { name: heading })).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("出ている 0");
 });
+
+test("狭い画面では、アイコンだけのボタンで閉じる", async ({ page }) => {
+  const wide = page.locator(".dads-notification-banner__close");
+  const narrow = page.locator(".dads-notification-banner__mobile-close");
+  await expect(wide).toBeVisible();
+  await expect(narrow).toBeHidden();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(wide).toBeHidden();
+  await expect(narrow).toHaveAccessibleName("閉じる");
+  await narrow.click();
+  await expect(page.getByRole("heading", { name: heading })).toBeHidden();
+  await expect(page.getByRole("status")).toHaveText("閉じている 1");
+});

@@ -1,5 +1,5 @@
 <script lang="ts" generics="Item extends { id: string; label: string }">
-  import type { Snippet } from "svelte";
+  import { tick, type Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
   type Props = Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "onchange"> & {
@@ -11,7 +11,14 @@
     selected?: string;
     /** タブの位置 */
     position?: "top" | "bottom" | "left" | "right";
-    /** manualでは、矢印キーで移ったあとEnterかスペースで切り替える */
+    /**
+     * タブの間を移るキー。arrowは管理画面などのアプリ、tabは読みもののページに向く。
+     * tabでは、切り替えたあとパネルの見出しにフォーカスが移る
+     */
+    keys?: "arrow" | "tab";
+    /** keysがtabのとき、パネルに入る見出しの段階。見出しは読み上げだけに使う */
+    headingLevel?: 2 | 3 | 4 | 5 | 6;
+    /** keysがarrowのとき、manualでは、矢印キーで移ったあとEnterかスペースで切り替える */
     activation?: "auto" | "manual";
     /** 切り替えたあとに呼ぶ */
     onchange?: (id: string) => void;
@@ -24,6 +31,8 @@
     tabs,
     selected = $bindable(),
     position = "top",
+    keys = "arrow",
+    headingLevel = 3,
     activation = "auto",
     onchange,
     panel,
@@ -33,6 +42,7 @@
 
   const id = $props.id();
   const buttons: HTMLButtonElement[] = $state([]);
+  const headings: HTMLElement[] = $state([]);
 
   // 選んでいたタブがなくなったときは、最初のタブを開く
   const index = $derived(
@@ -52,6 +62,13 @@
     onchange?.(tabs[to].id);
   }
 
+  async function handleLinkClick(event: MouseEvent, to: number) {
+    event.preventDefault();
+    select(to);
+    await tick();
+    headings[to]?.focus();
+  }
+
   function handleKeydown(event: KeyboardEvent, from: number) {
     const last = tabs.length - 1;
     const to = {
@@ -69,7 +86,24 @@
   }
 </script>
 
-{#snippet list()}
+{#snippet links()}
+  <ul class="dads-tab__list" aria-label={label}>
+    {#each tabs as tab, i (tab.id)}
+      <li>
+        <a
+          class="dads-tab__tab"
+          href="#{id}-panel-{tab.id}"
+          aria-current={i === index ? "true" : undefined}
+          onclick={(event) => handleLinkClick(event, i)}
+        >
+          <span>{tab.label}</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
+
+{#snippet buttonList()}
   <div class="dads-tab__list" role="tablist" aria-label={label}>
     {#each tabs as tab, i (tab.id)}
       <button
@@ -90,6 +124,10 @@
   </div>
 {/snippet}
 
+{#snippet list()}
+  {#if keys === "tab"}{@render links()}{:else}{@render buttonList()}{/if}
+{/snippet}
+
 <div {...rest} class={["dads-tab", className]} data-position={position}>
   {#if position !== "bottom"}{@render list()}{/if}
   <div class="dads-tab__panels">
@@ -97,11 +135,23 @@
       <div
         id="{id}-panel-{tab.id}"
         class="dads-tab__panel"
-        role="tabpanel"
-        tabindex="0"
-        aria-labelledby="{id}-tab-{tab.id}"
+        {...keys === "arrow" && {
+          role: "tabpanel",
+          tabindex: 0,
+          "aria-labelledby": `${id}-tab-${tab.id}`,
+        }}
         hidden={i !== index}
       >
+        {#if keys === "tab"}
+          <svelte:element
+            this={`h${headingLevel}`}
+            bind:this={headings[i]}
+            class="dads-u-visually-hidden"
+            tabindex="-1"
+          >
+            {tab.label}
+          </svelte:element>
+        {/if}
         {@render panel(tab)}
       </div>
     {/each}
