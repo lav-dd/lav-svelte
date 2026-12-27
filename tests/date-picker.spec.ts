@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/date-picker"));
+test.beforeEach(({ page }) => page.goto("/date-picker", { waitUntil: "networkidle" }));
 
 test("入力した日付が変数に入る。ない日付はエラーになる", async ({ page }) => {
   const group = page.getByRole("group", { name: "配送希望日" });

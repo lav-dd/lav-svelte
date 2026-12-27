@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/button"));
+test.beforeEach(({ page }) => page.goto("/button", { waitUntil: "networkidle" }));
 
 test("lav-cssの見た目になる", async ({ page }) => {
   const button = page.getByRole("button", { name: "増やす" });

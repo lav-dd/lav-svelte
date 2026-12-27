@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/textarea"));
+test.beforeEach(({ page }) => page.goto("/textarea", { waitUntil: "networkidle" }));
 
 test("文字数を数え、上限を超えたら知らせる", async ({ page }) => {
   const textarea = page.getByLabel("メモ");

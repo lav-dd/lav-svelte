@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/file-upload"));
+test.beforeEach(({ page }) => page.goto("/file-upload", { waitUntil: "networkidle" }));
 
 const file = (name: string) => ({ name, mimeType: "", buffer: Buffer.from("lav") });
 

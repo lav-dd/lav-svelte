@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/switch"));
+test.beforeEach(({ page }) => page.goto("/switch", { waitUntil: "networkidle" }));
 
 test("オンとオフを切り替え、オンのときだけ送る", async ({ page }) => {
   const notify = page.getByRole("switch", { name: "メール通知" });

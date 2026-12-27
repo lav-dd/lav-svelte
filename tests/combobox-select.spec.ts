@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/combobox-select"));
+test.beforeEach(({ page }) => page.goto("/combobox-select", { waitUntil: "networkidle" }));
 
 test("検索して選ぶ", async ({ page }) => {
   const trigger = page.getByLabel("都道府県");

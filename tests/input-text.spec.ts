@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/input-text"));
+test.beforeEach(({ page }) => page.goto("/input-text", { waitUntil: "networkidle" }));
 
 test("入力と変数が両方向でつながる", async ({ page }) => {
   const input = page.getByLabel("氏名");

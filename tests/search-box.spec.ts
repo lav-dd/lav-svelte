@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/search-box"));
+test.beforeEach(({ page }) => page.goto("/search-box", { waitUntil: "networkidle" }));
 
 test("言葉と検索対象を送る", async ({ page }) => {
   const form = page.getByRole("search");

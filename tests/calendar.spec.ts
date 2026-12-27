@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/calendar"));
+test.beforeEach(({ page }) => page.goto("/calendar", { waitUntil: "networkidle" }));
 
 test("日付を選び、消す", async ({ page }) => {
   await expect(page.getByRole("button", { name: /選択中 2027年1月15日/ })).toBeVisible();

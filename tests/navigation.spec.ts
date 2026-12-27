@@ -10,7 +10,7 @@ for (const name of ["calendar", "combobox-select", "date-picker", "file-upload"]
       if (message.type() === "error") errors.push(message.text());
     });
 
-    await page.goto(`/${name}`);
+    await page.goto(`/${name}`, { waitUntil: "networkidle" });
     const nav = page.getByRole("navigation", { name: "見本" });
     const element = page.locator(`main dads-${name}`).first();
     await page.waitForFunction((tag) => customElements.get(tag), `dads-${name}`);

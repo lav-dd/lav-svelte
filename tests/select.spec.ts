@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/select"));
+test.beforeEach(({ page }) => page.goto("/select", { waitUntil: "networkidle" }));
 
 test("選んだ値と変数が両方向でつながる", async ({ page }) => {
   const select = page.getByLabel("都道府県");

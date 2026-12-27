@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/radio"));
+test.beforeEach(({ page }) => page.goto("/radio", { waitUntil: "networkidle" }));
 
 test("選んだ値と変数が両方向でつながる", async ({ page }) => {
   const card = page.getByRole("radio", { name: "クレジットカード" });

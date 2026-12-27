@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(({ page }) => page.goto("/form-control-label"));
+test.beforeEach(({ page }) => page.goto("/form-control-label", { waitUntil: "networkidle" }));
 
 test("ラベル、補足、エラーが入力欄と結び付く", async ({ page }) => {
   const input = page.getByLabel("氏名");
