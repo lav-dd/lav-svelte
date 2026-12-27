@@ -44,3 +44,20 @@ test("manualでは、Enterを押すまで切り替わらない", async ({ page }
   await page.keyboard.press("Enter");
   await expect(next).toHaveAttribute("aria-selected", "true");
 });
+
+test("keysがtabだと、Tabキーで移り、切り替えるとパネルの見出しに移る", async ({ page }) => {
+  const tabs = page.getByRole("list", { name: "Tabキーで移動するプラン" });
+  const root = page.locator(".dads-tab", { has: tabs });
+  await tabs.getByRole("link", { name: "料金" }).focus();
+  await page.keyboard.press("Tab");
+  const next = tabs.getByRole("link", { name: "支払い方法" });
+  await expect(next).toBeFocused();
+  await expect(next).not.toHaveAttribute("aria-current");
+
+  await page.keyboard.press("Enter");
+  await expect(next).toHaveAttribute("aria-current", "true");
+  await expect(root.getByRole("heading", { name: "支払い方法", level: 2 })).toBeFocused();
+  await expect(root.getByText("クレジットカードと口座振替")).toBeVisible();
+  await expect(root.getByText("月額800円")).toBeHidden();
+  expect(new URL(page.url()).hash).toBe("");
+});

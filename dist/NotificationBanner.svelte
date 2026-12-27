@@ -22,6 +22,7 @@
 <script lang="ts">
   import { untrack, type Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
+  import CompactCloseIcon from "./internal/CompactCloseIcon.svelte";
   import { watch } from "./internal/mirror.js";
 
   type Props = Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "onchange" | "hidden"> & {
@@ -34,7 +35,7 @@
     headingLevel?: 2 | 3 | 4 | 5 | 6;
     /** 出しているか。bind:open で受け渡す */
     open?: boolean;
-    /** 「閉じる」を出すか */
+    /** 「閉じる」を出すか。幅48rem未満では、アイコンだけのボタンになる */
     closeButton?: boolean;
     /** 閉じる動きが終わったあとに呼ぶ */
     onclose?: () => void;
@@ -128,6 +129,10 @@
         />
       </svg>
       <span id="{id}-close" class="dads-notification-banner__close-label">閉じる</span>
+    </button>
+    <!-- 幅に合わせて、lav-cssがどちらか片方だけを出す -->
+    <button class="dads-notification-banner__mobile-close" type="button">
+      <CompactCloseIcon class="dads-notification-banner__mobile-close-icon" />
     </button>
   {/if}
   {#if children}

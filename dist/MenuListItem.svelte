@@ -1,16 +1,22 @@
 <script lang="ts">
   import { untrack, type Snippet } from "svelte";
+  import type { HTMLAnchorAttributes } from "svelte/elements";
   import { getMenuList, setMenuList } from "./internal/menu-list.js";
   import { watch } from "./internal/mirror.js";
+  import NewTabIcon from "./NewTabIcon.svelte";
 
   type Props = {
     label: string;
     /** リンク先。子メニューを付けるときは書かない */
     href?: string;
+    /** _blankでは、文字の後ろに新規タブのアイコンが付く */
+    target?: HTMLAnchorAttributes["target"];
     /** 今いるページの項目か */
     current?: boolean;
     /** 文字の前に置くアイコン。svgに class="dads-menu-list__front-icon" を付ける */
     icon?: Snippet;
+    /** 文字の後ろに置くアイコン。svgに class="dads-menu-list__tail-icon" を付ける */
+    tailIcon?: Snippet;
     /** 子メニューを開いているか。bind:expanded で受け渡す */
     expanded?: boolean;
     /** 子メニュー。MenuListItem を並べる */
@@ -20,8 +26,10 @@
   let {
     label,
     href,
+    target,
     current = false,
     icon,
+    tailIcon,
     expanded = $bindable(false),
     children,
   }: Props = $props();
@@ -61,7 +69,13 @@
 
 {#snippet content()}
   {@render icon?.()}
-  <span class="dads-menu-list__label">{label}</span>
+  <span class="dads-menu-list__label">
+    {label}
+    {#if target === "_blank" && !children}
+      <NewTabIcon class="dads-menu-list__tail-icon" />
+    {/if}
+    {@render tailIcon?.()}
+  </span>
 {/snippet}
 
 <li>
@@ -94,6 +108,7 @@
     <a
       class="dads-menu-list__item"
       {href}
+      {target}
       data-type={list.variant}
       data-size={list.size}
       data-current={current ? "" : undefined}

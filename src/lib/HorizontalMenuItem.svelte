@@ -11,7 +11,7 @@
     current?: boolean;
     /** 文字の前に置くアイコン。svgに class="dads-horizontal-menu__front-icon" を付ける */
     icon?: Snippet;
-    /** 開く面の中身。MegaMenuTitle と MegaMenuColumn を並べる */
+    /** 開く面の中身。MegaMenuTitle、MegaMenuColumn、MegaMenuBannerMenu を並べる */
     children?: Snippet;
   };
 

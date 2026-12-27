@@ -21,6 +21,12 @@
 <output>{selected}</output>
 <Button variant="outline" onclick={() => (selected = "cancel")}>解約を開く</Button>
 
+<Tab label="Tabキーで移動するプラン" {tabs} keys="tab" headingLevel={2}>
+  {#snippet panel(tab)}
+    <p>{tab.text}</p>
+  {/snippet}
+</Tab>
+
 <Tab label="左に並べたプラン" {tabs} position="left" activation="manual">
   {#snippet panel(tab)}
     <p>{tab.text}</p>

@@ -21,3 +21,9 @@ test("矢印キーで選び、Escキーで閉じる", async ({ page }) => {
   await expect(opener).toHaveAttribute("aria-expanded", "false");
   await expect(opener).toBeFocused();
 });
+
+test("tailIconが文字の後ろに出る", async ({ page }) => {
+  await page.getByRole("button", { name: "並べ替え" }).click();
+  const item = page.getByRole("menuitem", { name: "おすすめ順" });
+  await expect(item.locator(".dads-menu-list__label .dads-menu-list__tail-icon")).toBeVisible();
+});
